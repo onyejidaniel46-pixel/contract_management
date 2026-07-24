@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_vop">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <style>
+                                .vop-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+                                .vop-title { text-transform: uppercase; letter-spacing: 2px; text-align: center; margin-bottom: 5px; }
+                                .vop-ref { text-align: center; color: #555; margin-bottom: 20px; }
+                                .vop-section-title { background: #2d6a4f; color: #fff; padding: 6px 10px; border-radius: 4px; margin-top: 20px; margin-bottom: 10px; }
+                                .vop-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+                                .vop-table th, .vop-table td { border: 1px solid #ddd; padding: 8px; }
+                                .vop-table th { background-color: #f2f2f2; font-weight: bold; }
+                                .vop-summary-table { width: 50%; float: right; margin-top: 15px; }
+                                .vop-summary-table td { padding: 6px 8px; }
+                            </style>
+
+                            <img class="watermark-img" src="/contract_management/static/src/img/setraco_logo.png" style="position:fixed; top:18%; left:10%; width:80%; opacity:0.08; transform:rotate(-8deg); z-index:0; pointer-events:none;"/>
+                            
+                            <div class="vop-header">
+                                <div style="width: 100%;">
+                                    <h2 class="vop-title">Variation of Price (VOP) Report</h2>
+                                    <h4 class="vop-ref">Reference: <t t-esc="doc.name"/></h4>
+                                </div>
+                            </div>
+                            
+                            <hr/>
+                            
+                            <div class="row">
+                                <div class="col-6">
+                                    <table class="table table-sm table-borderless">
+                                        <tr>
+                                            <td class="fw-bold" style="width: 40%;">Contract:</td>
+                                            <td><t t-esc="doc.agreement_id.name"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold">Client:</td>
+                                            <td><t t-esc="doc.agreement_id.client_id.name"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold">VOP Type:</td>
+                                            <td><t t-esc="dict(doc._fields['vop_type'].selection).get(doc.vop_type, '')"/></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="col-6">
+                                    <table class="table table-sm table-borderless">
+                                        <tr>
+                                            <td class="fw-bold" style="width: 45%;">Date Raised:</td>
+                                            <td><t t-esc="doc.date_raised" t-options='{"widget": "date"}'/></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold">Date Submitted:</td>
+                                            <td><t t-esc="doc.date_submitted" t-options='{"widget": "date"}'/></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold">Status:</td>
+                                            <td style="text-transform: capitalize;"><t t-esc="doc.state"/></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-12">
+                                    <h5 class="vop-section-title">Justification / Description</h5>
+                                    <p style="white-space: pre-wrap;"><t t-esc="doc.description"/></p>
+                                </div>
+                            </div>
+                            
+                            <div class="row" t-if="doc.vop_line_ids">
+                                <div class="col-12">
+                                    <h5 class="vop-section-title">Adjustment Line Items</h5>
+                                    <table class="vop-table">
+                                        <thead>
+                                            <tr>
+                                                <th>BOQ Item / Description</th>
+                                                <th class="text-end" style="width: 15%;">Original Rate</th>
+                                                <th class="text-end" style="width: 15%;">New Rate</th>
+                                                <th class="text-end" style="width: 12%;">Quantity</th>
+                                                <th class="text-end" style="width: 18%;">Adjustment Amount</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-foreach="doc.vop_line_ids" t-as="line">
+                                                <td><t t-esc="line.boq_item"/></td>
+                                                <td class="text-end"><t t-esc="line.original_rate" t-options='{"widget": "monetary", "display_currency": line.currency_id}'/></td>
+                                                <td class="text-end"><t t-esc="line.new_rate" t-options='{"widget": "monetary", "display_currency": line.currency_id}'/></td>
+                                                <td class="text-end"><t t-esc="line.quantity"/></td>
+                                                <td class="text-end"><t t-esc="line.amount" t-options='{"widget": "monetary", "display_currency": line.currency_id}'/></td>
+                                            </tr>
+                                            <tr class="fw-bold">
+                                                <td colspan="4" class="text-end">Total VOP Adjustment:</td>
+                                                <td class="text-end"><t t-esc="doc.vop_amount" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            
+                            <div class="row" style="margin-top: 15px;">
+                                <div class="col-6 offset-6">
+                                    <table class="table table-sm table-bordered vop-summary-table">
+                                        <tr>
+                                            <td class="fw-bold" style="width: 55%;">Original Contract Value:</td>
+                                            <td class="text-end"><t t-esc="doc.original_amount" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold">VOP Change Amount:</td>
+                                            <td class="text-end"><t t-esc="doc.vop_amount" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>
+                                        </tr>
+                                        <tr class="table-info fw-bold" style="border-top: 2px solid #000;">
+                                            <td>Adjusted Contract Value:</td>
+                                            <td class="text-end"><t t-esc="doc.adjusted_contract_value" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

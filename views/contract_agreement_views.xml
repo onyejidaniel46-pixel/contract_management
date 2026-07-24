@@ -33,6 +33,10 @@
                                 name="action_view_claims" icon="fa-certificate">
                             <field name="claim_count" widget="statinfo" string="Claims"/>
                         </button>
+                        <button class="oe_stat_button" type="object"
+                                name="action_view_handovers" icon="fa-truck">
+                            <field name="handover_count" widget="statinfo" string="Handovers"/>
+                        </button>
                     </div>
                     <div class="oe_title">
                         <h1><field name="name" readonly="1"/></h1>

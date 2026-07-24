@@ -163,6 +163,16 @@ class ContractRETC(models.Model):
             'approved_by': self.env.user.id,
             'approval_date': fields.Date.today(),
         })
+        if self.contract_id:
+            self.env['setraco.contract.retc.history'].create({
+                'agreement_id': self.contract_id.id,
+                'date': self.revision_date or fields.Date.today(),
+                'previous_retc': self.previous_retc,
+                'new_retc': self.revised_estimated_cost,
+                'reason': self.revision_reason,
+                'notes': self.revision_detail or self.notes,
+                'revised_by_id': self.prepared_by.id or self.env.user.id,
+            })
 
     def action_reject(self):
         self.ensure_one()

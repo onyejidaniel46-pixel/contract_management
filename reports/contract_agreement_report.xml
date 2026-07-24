@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
         <template id="report_contract_agreement">
@@ -6,7 +6,7 @@
                 <t t-foreach="docs" t-as="doc">
                     <t t-call="web.external_layout">
                         <style>
-                            .report-header { display:flex; align-items:center; gap:12px; margin-block-end:16px; }
+                            .report-header { display:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc'rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr]flex; align-items:center; gap:12px; margin-block-end:16px; }
                             .report-header .logo { inline-size:30px; }
                             .report-header .logo img { inline-size:100%; block-size:auto; }
                             .report-header .company { font-size:12px; color:#894; }   
@@ -20,17 +20,7 @@
                         </style>
                         <div class="page">
                             <img class="watermark-img" src="/contract_management/static/src/img/setraco_logo.png"/> <!-- Watermark image is to be displayed in the background of the template -->
-                            <div class="report-header">
-                                <div class="logo">
-                                    <img src="/contract_management/static/src/img/setraco_logo.png" alt="Setraco Logo"/>
-                                </div>
-                                <div class="company">
-                                    <strong>SETRACO NIGERIA LIMITED</strong><br/>
-                                    Setraco Building Plot 526, Shehu Yar'Adua Way<br/>
-                                    Kado District <strong>Abuja</strong>, Nigeria<br/>
-                                    Contact: +234 806 944 7441 | +234 805 222 5220
-                                </div>
-                            </div>
+
                             <h2 class="report-title" style="text-align:center;">Contract Agreement</h2>
                             <h3 style="text-align:center;margin-block-start:4px;">
                                 <t t-esc="doc.name"/>

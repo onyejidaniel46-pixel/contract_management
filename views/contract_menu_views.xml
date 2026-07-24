@@ -2,25 +2,19 @@
 <odoo>
 <data>
 
-        <!-- ══════════════════════════════════════════════════════════════
-        ROOT APPLICATION MENU
-        ══════════════════════════════════════════════════════════════ -->
+        <!-- ROOT APPLICATION MENU -->
         <menuitem id="menu_setraco_contract_root"
                 name="Contract"
                 sequence="50"/>
 
-        <!-- ══════════════════════════════════════════════════════════════
-        DASHBOARD
-        ══════════════════════════════════════════════════════════════ -->
+        <!-- DASHBOARD -->
         <menuitem id="menu_contract_dashboard"
                 name="Dashboard"
                 parent="menu_setraco_contract_root"
                 action="action_contract_dashboard"
                 sequence="1"/>
 
-        <!-- ══════════════════════════════════════════════════════════════
-        TENDERING
-        ══════════════════════════════════════════════════════════════ -->
+        <!-- TENDERING -->
         <menuitem id="menu_setraco_contract_tendering"
                 name="Tendering"
                 parent="menu_setraco_contract_root"
@@ -38,9 +32,25 @@
                 action="action_contract_estimation"
                 sequence="20"/>
 
-        <!-- ══════════════════════════════════════════════════════════════
-        CONTRACTS
-        ══════════════════════════════════════════════════════════════ -->
+        <menuitem id="menu_contract_prequalification"
+                name="Prequalifications"
+                parent="menu_setraco_contract_tendering"
+                action="action_contract_prequalification"
+                sequence="30"/>
+
+        <menuitem id="menu_contract_data_request"
+                name="Departmental Data Requests"
+                parent="menu_setraco_contract_tendering"
+                action="action_contract_data_request"
+                sequence="40"/>
+
+        <menuitem id="menu_contract_data_request_batch"
+                name="Data Request Batches"
+                parent="menu_setraco_contract_tendering"
+                action="action_contract_data_request_batch"
+                sequence="50"/>
+
+        <!-- CONTRACTS -->
         <menuitem id="menu_setraco_contract_contracts"
                 name="Contracts"
                 parent="menu_setraco_contract_root"
@@ -51,6 +61,12 @@
                 parent="menu_setraco_contract_contracts"
                 action="action_contract_agreement"
                 sequence="10"/>
+
+        <menuitem id="menu_contract_handover"
+                name="Contract Handovers"
+                parent="menu_setraco_contract_contracts"
+                action="action_contract_handover"
+                sequence="15"/>
 
         <menuitem id="menu_contract_claim"
                 name="Claims Certificates"
@@ -64,9 +80,36 @@
                 action="action_contract_vop"
                 sequence="30"/>
 
-        <!-- ══════════════════════════════════════════════════════════════
-        COST MONITORING
-        ══════════════════════════════════════════════════════════════ -->
+        <menuitem id="menu_setraco_contract_execution"
+                name="Contract Execution"
+                parent="menu_setraco_contract_contracts"
+                sequence="40"/>
+
+        <menuitem id="menu_contract_loi"
+                name="Letters of Intent"
+                parent="menu_setraco_contract_execution"
+                action="contract_management.action_contract_loi"
+                sequence="10"/>
+
+        <menuitem id="menu_contract_advance_payment"
+                name="Advance Payments &amp; Guarantees"
+                parent="menu_setraco_contract_execution"
+                action="contract_management.action_contract_advance_payment"
+                sequence="20"/>
+
+        <menuitem id="menu_contract_retc"
+                name="Revised Estimated Total Cost"
+                parent="menu_setraco_contract_execution"
+                action="contract_management.action_contract_retc"
+                sequence="30"/>
+
+        <menuitem id="menu_contract_boq"
+                name="Bill of Quantities (BOQ)"
+                parent="menu_setraco_contract_execution"
+                action="contract_management.action_contract_boq"
+                sequence="40"/>
+
+        <!-- COST MONITORING -->
         <menuitem id="menu_setraco_contract_cost"
                 name="Cost Monitoring"
                 parent="menu_setraco_contract_root"
@@ -78,9 +121,7 @@
                 action="action_contract_cost_alert"
                 sequence="10"/>
 
-        <!-- ══════════════════════════════════════════════════════════════
-        REPORTS
-        ══════════════════════════════════════════════════════════════ -->
+        <!-- REPORTS -->
         <menuitem id="menu_setraco_contract_reports"
                 name="Reports"
                 parent="menu_setraco_contract_root"
@@ -104,42 +145,12 @@
                 action="action_report_cost_alerts"
                 sequence="30"/>
 
-        <!-- ══════════════════════════════════════════════════════════════
-        CONFIGURATION  (Admin only)
-        ══════════════════════════════════════════════════════════════ -->
+        <!-- CONFIGURATION  (Admin only) -->
         <menuitem id="menu_setraco_contract_config"
                 name="Configuration"
                 parent="menu_setraco_contract_root"
                 sequence="99"
                 groups="group_contract_manager"/>
 
-        <!-- Letter of Intent -->
-        <menuitem id="menu_contract_loi"
-                name="Letters of Intent"
-                parent="menu_setraco_contract_root"
-                action="contract_management.action_contract_loi"
-                sequence="30"/>
-
-        <!-- Advance Payments & Guarantees -->
-        <menuitem id="menu_contract_advance_payment"
-                name="Advance Payments &amp; Guarantees"
-                parent="menu_setraco_contract_root"
-                action="contract_management.action_contract_advance_payment"
-                sequence="40"/>
-
-        <!-- RETC -->
-        <menuitem id="menu_contract_retc"
-                name="Revised Estimated Total Cost"
-                parent="menu_setraco_contract_root"
-                action="contract_management.action_contract_retc"
-                sequence="50"/>
-
-        <!-- BOQ -->
-        <menuitem id="menu_contract_boq"
-                name="Bill of Quantities (BOQ)"
-                parent="menu_setraco_contract_root"
-                action="contract_management.action_contract_boq"
-                sequence="20"/>
-
 </data>
-        </odoo>
+</odoo>

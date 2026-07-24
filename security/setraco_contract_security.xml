@@ -42,11 +42,19 @@
             <field name="comment">Managing Director — final approval authority on all contracts.</field>
         </record>
 
-        <!-- 5. Administrator (full access + configuration) -->
+        <!-- 5. Contract Operations (accepts handovers) -->
+        <record id="group_contract_operations" model="res.groups">
+            <field name="name">Contract Operations</field>
+            <field name="category_id" ref="module_category_setraco_contract"/>
+            <field name="implied_ids" eval="[(4, ref('group_contract_user'))]"/>
+            <field name="comment">Contract Operations — can accept handovers and manage project transition.</field>
+        </record>
+
+        <!-- 6. Administrator (full access + configuration) -->
         <record id="group_contract_manager" model="res.groups">
             <field name="name">Contract Administrator</field>
             <field name="category_id" ref="module_category_setraco_contract"/>
-            <field name="implied_ids" eval="[(4, ref('group_contract_md'))]"/>
+            <field name="implied_ids" eval="[(4, ref('group_contract_md')), (4, ref('group_contract_operations'))]"/>
             <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
         </record>
 

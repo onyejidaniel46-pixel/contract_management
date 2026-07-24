@@ -20,7 +20,7 @@
         - Daily, monthly, and ad-hoc reporting
         - Document Management System (DMS) integration
     """,
-    'depends': ['base', 'mail', 'project'],
+    'depends': ['base', 'mail', 'project', 'product', 'uom'],
     'data': [
         # Security
         'security/setraco_contract_security.xml',
@@ -32,8 +32,10 @@
 
         # Views
         'views/contract_tender_views.xml',
+        'views/contract_data_request_views.xml',
         'views/contract_estimation_views.xml',
         'views/contract_agreement_views.xml',
+        'views/contract_handover_views.xml',
         'views/contract_claim_views.xml',
         'views/contract_vop_views.xml',
         'views/contract_cost_alert_views.xml',
@@ -54,6 +56,7 @@
         'reports/contract_tender_report.xml',
         'reports/contract_claim_certificate.xml',
         'reports/contract_agreement_report.xml',
+        'reports/contract_vop_report.xml',
     ],
 
     'installable': True,

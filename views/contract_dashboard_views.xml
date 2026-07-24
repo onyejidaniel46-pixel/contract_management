@@ -21,63 +21,75 @@
                 <div class="row o_dashboard">
 
                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                    <div class="card text-white bg-primary h-100 text-center p-3">
-                    <div style="font-size:28px; font-weight:700;">
-                        <field name="active_tender_count" readonly="1" nolabel="1"/>
-                    </div>
-                    <div class="small mt-1">Active Tenders</div>
-                    <div class="small mt-1">Open in pipeline</div>
-                    </div>
+                    <button type="object" name="action_open_active_tenders" class="btn p-0 border-0 w-100 text-start text-white">
+                        <div class="card text-white bg-primary h-100 text-center p-3">
+                            <div style="font-size:36px; font-weight:700; line-height: 1.2;">
+                                <field name="active_tender_count" readonly="1"/>
+                            </div>
+                            <div style="font-size:16px; font-weight:600;" class="mt-1">Active Tenders</div>
+                            <div class="small mt-1">Open in pipeline</div>
+                        </div>
+                    </button>
                 </div>
 
                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                    <div class="card text-white bg-success h-100 text-center p-3">
-                    <div style="font-size:28px; font-weight:700;">
-                        <field name="contract_count" readonly="1" nolabel="1"/>
-                    </div>
-                    <div class="small mt-1">Contracts</div>
-                    <div class="small mt-1">Signed &amp; active</div>
-                    </div>
+                    <button type="object" name="action_open_contracts" class="btn p-0 border-0 w-100 text-start text-white">
+                        <div class="card text-white bg-success h-100 text-center p-3">
+                            <div style="font-size:36px; font-weight:700; line-height: 1.2;">
+                                <field name="contract_count" readonly="1"/>
+                            </div>
+                            <div style="font-size:16px; font-weight:600;" class="mt-1">Contracts</div>
+                            <div class="small mt-1">Signed &amp; active</div>
+                        </div>
+                    </button>
                 </div>
 
                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                    <div class="card text-white bg-warning h-100 text-center p-3">
-                    <div style="font-size:28px; font-weight:700;">
-                        <field name="pending_md_count" readonly="1" nolabel="1"/>
-                    </div>
-                    <div class="small mt-1">Pending MD</div>
-                    <div class="small mt-1">Awaiting approval</div>
-                    </div>
+                    <button type="object" name="action_open_pending_md" class="btn p-0 border-0 w-100 text-start text-white">
+                        <div class="card text-white bg-warning h-100 text-center p-3">
+                            <div style="font-size:36px; font-weight:700; line-height: 1.2;">
+                                <field name="pending_md_count" readonly="1"/>
+                            </div>
+                            <div style="font-size:16px; font-weight:600;" class="mt-1">Pending MD</div>
+                            <div class="small mt-1">Awaiting approval</div>
+                        </div>
+                    </button>
                 </div>
 
                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                    <div class="card text-white bg-danger h-100 text-center p-3">
-                    <div style="font-size:28px; font-weight:700;">
-                        <field name="overdue_claims_count" readonly="1" nolabel="1"/>
-                    </div>
-                    <div class="small mt-1">Overdue Claims</div>
-                    <div class="small mt-1">Payment overdue</div>
-                    </div>
+                    <button type="object" name="action_open_overdue_claims" class="btn p-0 border-0 w-100 text-start text-white">
+                        <div class="card text-white bg-danger h-100 text-center p-3">
+                            <div style="font-size:36px; font-weight:700; line-height: 1.2;">
+                                <field name="overdue_claims_count" readonly="1"/>
+                            </div>
+                            <div style="font-size:16px; font-weight:600;" class="mt-1">Overdue Claims</div>
+                            <div class="small mt-1">Payment overdue</div>
+                        </div>
+                    </button>
                 </div>
 
                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                    <div class="card text-white bg-info h-100 text-center p-3">
-                    <div style="font-size:28px; font-weight:700;">
-                        <field name="cost_alert_count" readonly="1" nolabel="1"/>
-                    </div>
-                    <div class="small mt-1">Cost Alerts</div>
-                    <div class="small mt-1">Threshold breaches</div>
-                    </div>
+                    <button type="object" name="action_open_cost_alerts" class="btn p-0 border-0 w-100 text-start text-white">
+                        <div class="card text-white bg-info h-100 text-center p-3">
+                            <div style="font-size:36px; font-weight:700; line-height: 1.2;">
+                                <field name="cost_alert_count" readonly="1"/>
+                            </div>
+                            <div style="font-size:16px; font-weight:600;" class="mt-1">Cost Alerts</div>
+                            <div class="small mt-1">Threshold breaches</div>
+                        </div>
+                    </button>
                 </div>
 
                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                    <div class="card text-white bg-secondary h-100 text-center p-3">
-                    <div style="font-size:28px; font-weight:700;">
-                        <field name="vop_open_count" readonly="1" nolabel="1"/>
-                    </div>
-                    <div class="small mt-1">VOP Open</div>
-                    <div class="small mt-1">Pending approval</div>
-                    </div>
+                    <button type="object" name="action_open_vop_pending" class="btn p-0 border-0 w-100 text-start text-white">
+                        <div class="card text-white bg-secondary h-100 text-center p-3">
+                            <div style="font-size:36px; font-weight:700; line-height: 1.2;">
+                                <field name="vop_open_count" readonly="1"/>
+                            </div>
+                            <div style="font-size:16px; font-weight:600;" class="mt-1">VOP Open</div>
+                            <div class="small mt-1">Pending approval</div>
+                        </div>
+                    </button>
                 </div>
 
                 </div><!-- /row -->

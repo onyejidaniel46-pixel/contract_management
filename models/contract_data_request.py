@@ -31,6 +31,11 @@ class ContractDataRequest(models.Model):
         tracking=True,
         ondelete='set null',
     )
+    batch_id = fields.Many2one(
+        'setraco.contract.data.request.batch',
+        string='Data Request Batch',
+        ondelete='cascade',
+    )
 
     # ── Department & Data Type ────────────────────────────────────────────────
 
@@ -217,6 +222,40 @@ class ContractDataRequest(models.Model):
                 subtype_xmlid='mail.mt_comment',
             )
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        records = super(ContractDataRequest, self).create(vals_list)
+        records._sync_tender_data_flag()
+        return records
+
+    def write(self, vals):
+        res = super(ContractDataRequest, self).write(vals)
+        if any(f in vals for f in ['state', 'department', 'tender_id']):
+            self._sync_tender_data_flag()
+        return res
+
+    def _sync_tender_data_flag(self):
+        """Syncs the received state of data request departments back to the parent tender."""
+        for rec in self:
+            if not rec.tender_id:
+                continue
+            dept_flag_mapping = {
+                'cost_control': 'cost_control_data',
+                'procurement': 'procurement_data',
+                'plant': 'plant_data',
+                'personnel': 'personnel_data',
+                'operations': 'operational_data',
+            }
+            field_to_update = dept_flag_mapping.get(rec.department)
+            if field_to_update:
+                # Check if there is at least one data request for this department on the same tender that is 'received'
+                other_received = self.env['setraco.contract.data.request'].search_count([
+                    ('tender_id', '=', rec.tender_id.id),
+                    ('department', '=', rec.department),
+                    ('state', '=', 'received'),
+                ])
+                rec.tender_id.write({field_to_update: other_received > 0})
+
 
 class ContractDataRequestBatch(models.Model):
     """
@@ -255,7 +294,7 @@ class ContractDataRequestBatch(models.Model):
     )
     data_request_ids = fields.One2many(
         'setraco.contract.data.request',
-        'prequalification_id',
+        'batch_id',
         string='Generated Requests',
         readonly=True,
     )
@@ -312,6 +351,7 @@ class ContractDataRequestBatch(models.Model):
                 req = Request.create({
                     'tender_id': self.tender_id.id,
                     'prequalification_id': self.prequalification_id.id,
+                    'batch_id': self.id,
                     'department': dept_key,
                     'data_type': data_type,
                     'description': desc,

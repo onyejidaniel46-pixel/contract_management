@@ -75,6 +75,9 @@
 
                         <sheet>
 
+                            <!-- is_overdue is required by the invisible modifier below -->
+                            <field name="is_overdue" invisible="1"/>
+
                             <!-- Overdue alert -->
                             <div class="alert alert-danger" role="alert"
                                 invisible="not is_overdue">

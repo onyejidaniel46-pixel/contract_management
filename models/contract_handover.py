@@ -167,6 +167,14 @@ class ContractHandover(models.Model):
         if not self.all_documents_submitted:
             raise UserError('All checklist documents must be submitted before completing the handover.')
         self.state = 'complete'
+        if self.contract_id:
+            vals = {}
+            if self.project_id and not self.contract_id.project_id:
+                vals['project_id'] = self.project_id.id
+            if self.project_manager_id and not self.contract_id.project_manager_id:
+                vals['project_manager_id'] = self.project_manager_id.id
+            if vals:
+                self.contract_id.write(vals)
 
     def action_reset_draft(self):
         self.ensure_one()
